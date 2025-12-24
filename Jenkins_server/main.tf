@@ -37,14 +37,11 @@ resource "aws_security_group" "instance_sg" {
 }
 
 resource "aws_instance" "myeventapp" {
-  ami                         = "ami-099400d52583dd8c4"
+  ami                         = "ami-09c54d172e7aa3d9a"
   instance_type               = "c7i-flex.large"
   vpc_security_group_ids      = [aws_security_group.instance_sg.id]
   associate_public_ip_address = true
-  key_name = "mykey"
-
-
-
+  key_name = "myfirstserver"
   user_data = <<EOF
 #!/bin/bash
 sudo yum update –y

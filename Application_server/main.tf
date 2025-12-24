@@ -3,11 +3,11 @@ data "aws_vpc" "default" {
 }
 
 resource "aws_instance" "myeventapp" {
-  ami                         = "ami-03f3a22c5f8f5ef58"
+  ami                         = "ami-09c54d172e7aa3d9a"
   instance_type               = "t3.micro"
   vpc_security_group_ids      = [aws_security_group.instance_sg.id]
   associate_public_ip_address = true
-  key_name = "mykey"
+  key_name = "myfirstserver"
   user_data = <<EOF
 #!/bin/bash
 sudo yum update -y
