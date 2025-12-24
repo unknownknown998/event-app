@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "bwhizzy25/event-gui-app"
-        APP_SERVER = "ec2-user@172.31.39.162"
+        APP_SERVER = "ec2-user@172.31.42.67"
     }
 
     stages {
