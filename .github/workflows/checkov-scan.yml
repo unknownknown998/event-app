@@ -27,7 +27,7 @@ jobs:
         with:
           directory: .
           framework: terraform
-          quiet: false
+          quiet: true
           soft_fail: false
           compact: true
           download_external_checks: true
