@@ -1,0 +1,57 @@
+name: Checkov Terraform Security Scan
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.tf'
+      - '.github/workflows/checkov-scan.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.tf'
+
+jobs:
+  checkov:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Checkov scan
+        id: checkov
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: .
+          framework: terraform
+          quiet: false
+          soft_fail: false
+          compact: true
+          download_external_checks: true
+
+      - name: Upload Checkov report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: checkov-report
+          path: |
+            report.sarif
+          retention-days: 30
+
+      - name: Comment PR with Checkov results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const checkOverlays = require('node:path').join(process.env.GITHUB_WORKSPACE, 'report.json');
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Checkov scan completed. Check the artifacts for detailed security scan results.'
+            });
